@@ -10,9 +10,20 @@ By the contributors to the Old School RuneScape Wiki.
   https://oldschool.runescape.wiki/w/Optimal_quest_guide/Ironman
 License: Creative Commons Attribution-NonCommercial-ShareAlike 3.0
   https://creativecommons.org/licenses/by-nc-sa/3.0/
+Additional terms: https://meta.weirdgloop.org/w/Licensing
 
 src/main/resources/com/starkosrs/ironmanroute/guide.json is adapted from that page by
 tools/build_guide.py, which removes wiki markup and splits the guide into steps and tasks,
 tools/destinations.py, which adds map coordinates from the wiki pages the guide links to,
-and by tools/keep.py, which adds the items to keep for later steps.
+and by tools/keep.py, which adds the items to keep for later steps, with their names and ids
+from the wiki's item pages.
 The file records the revision it was built from, and is shared under the same license.
+
+Quest Helper
+------------
+Copyright (c) 2020, Zoinkwiz. BSD 2-Clause License.
+  https://github.com/Zoinkwiz/quest-helper
+
+The names in guide.json that tell Quest Helper which quest to open are its own, and the stages
+at which Tracker.java counts a Recipe for Disaster subquest as done match its quest data. None
+of its code or text is included.

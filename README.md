@@ -64,15 +64,12 @@ settings.
 
 ## Running it
 
-You need [Java 11](https://adoptium.net/temurin/releases/?version=11). Then:
+[TESTING.md](TESTING.md) explains how to run and test the plugin on Windows and macOS. In short, with Java 11:
 
 ```bash
 ./gradlew run    # RuneLite with the plugin loaded
 ./gradlew test
 ```
-
-To log in with a Jagex account, follow
-[Using Jagex Accounts](https://github.com/runelite/runelite/wiki/Using-Jagex-Accounts).
 
 ## Updating the guide
 
@@ -101,7 +98,12 @@ the code uses something they forbid. The plugin makes no network requests, reads
 sends nothing to the game, and doesn't touch other plugins' settings. Links open in your browser,
 Quest Helper opens only when you click, and so do directions unless you turn on *Continue to the next stop*.
 
-## License
+## Credits and license
 
-The code is [BSD 2-Clause](LICENSE). The guide text in `guide.json` is from the OSRS Wiki and stays under
-[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/); see [NOTICE](NOTICE).
+- The guide is [Optimal quest guide/Ironman](https://oldschool.runescape.wiki/w/Optimal_quest_guide/Ironman)
+  by the contributors to the OSRS Wiki. Its text, in `guide.json`, stays under
+  [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+- [Quest Helper](https://github.com/Zoinkwiz/quest-helper) by Zoinkwiz and
+  [Shortest Path](https://github.com/Skretzo/shortest-path) by Skretzo do the work behind their buttons.
+
+The code is [BSD 2-Clause](LICENSE). [NOTICE](NOTICE) has the details.
