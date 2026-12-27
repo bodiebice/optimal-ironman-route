@@ -97,7 +97,7 @@ Open **Optimal Ironman Route** in the sidebar.
 **The rest**
 - [ ] *Items to keep* shows what you have, after opening your bank once.
 - [ ] A level to train shows the experience left.
-- [ ] The box on the game screen appears when you turn it on in the plugin's settings.
+- [ ] The box on the game screen appears when you log in, and goes away when you turn it off in the plugin's settings.
 - [ ] Turning the plugin off and on again gives no errors, and leaves no box or path behind.
 
 When something is wrong, note the step you were on, what you expected and what happened. The log is
