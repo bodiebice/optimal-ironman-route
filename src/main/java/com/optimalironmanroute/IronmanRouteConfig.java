@@ -49,7 +49,7 @@ public interface IronmanRouteConfig extends Config
 	)
 	default boolean showOverlay()
 	{
-		return false;
+		return true;
 	}
 
 	@Range(min = 1, max = 10)

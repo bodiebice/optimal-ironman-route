@@ -21,7 +21,7 @@ Unofficial: not made or endorsed by Jagex, RuneLite, the OSRS Wiki, Quest Helper
   [Shortest Path](https://runelite.net/plugin-hub/show/shortest-path): click the pin next to it.
 - Lists the items to keep, under the quest that needs them next.
 - Shows the experience left for each level to train, and the quest it's for.
-- Can show the current step in a box on the game screen (off by default, in the plugin's settings).
+- Shows the current step in a box on the game screen. You can turn it off in the plugin's settings.
 
 **Already partway through?** Right-click the step you're on and choose *I'm up to here*. It ticks the
 side tasks before that step. Quests, levels and diaries you haven't done stay open, so you can see what
