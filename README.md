@@ -1,4 +1,4 @@
-# Ironman Route
+# Optimal Ironman Route
 
 A RuneLite plugin that walks you through the OSRS Wiki's
 [optimal quest guide for ironmen](https://oldschool.runescape.wiki/w/Optimal_quest_guide/Ironman),

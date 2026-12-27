@@ -31,10 +31,10 @@ API = (
     "&titles=Optimal_quest_guide/Ironman&rvprop=content|ids|timestamp&rvslots=main"
     "&format=json&formatversion=2"
 )
-USER_AGENT = "ironman-route-guide-builder/1.0"
+USER_AGENT = "optimal-ironman-route-guide-builder/1.0"
 OUTPUT = (
     Path(__file__).resolve().parent.parent
-    / "src/main/resources/com/starkosrs/ironmanroute/guide.json"
+    / "src/main/resources/com/optimalironmanroute/guide.json"
 )
 
 # A reworded task keeps its id when it is at least this similar to the old wording.
