@@ -1,4 +1,4 @@
-# Testing Ironman Route
+# Testing Optimal Ironman Route
 
 The plugin isn't on the Plugin Hub yet, so to test it you start a development copy of RuneLite from this
 folder, with the plugin built in. It works the same way on Windows and macOS.
@@ -32,8 +32,8 @@ Then open a **new** window and run `java -version`. It should say `11`.
 With [Git](https://git-scm.com/downloads), on either system:
 
 ```bash
-git clone https://github.com/bodiebice/starkosrs.git
-cd starkosrs
+git clone https://github.com/bodiebice/optimal-ironman-route.git
+cd optimal-ironman-route
 ```
 
 While the repository is private, you need to be invited to it and signed in to GitHub.
@@ -79,7 +79,7 @@ Plugin Hub inside RuneLite, if you don't have them yet.
 
 ## What to test
 
-Open **Ironman Route** in the sidebar.
+Open **Optimal Ironman Route** in the sidebar.
 
 **Progress**
 - [ ] Finished quests, levels and diaries are ticked by themselves, a few seconds after logging in.
