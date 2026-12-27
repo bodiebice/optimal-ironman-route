@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 import javax.annotation.Nullable;
 import javax.inject.Inject;
+import javax.inject.Singleton;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.eventbus.EventBus;
 import net.runelite.client.events.PluginMessage;
@@ -18,7 +19,11 @@ import net.runelite.client.events.PluginMessage;
  *
  * <p>There is one path for everyone. The player or another plugin can replace ours, and it ends on
  * arrival, so while ours is up this keeps asking what is shown, and never clears a path that isn't ours.
+ *
+ * <p>A singleton, because it remembers which path is ours: the plugin passes on the answers to what
+ * {@link Navigator} asked for.
  */
+@Singleton
 class ShortestPathBridge
 {
 	private static final String PLUGIN_NAME = "Shortest Path";
