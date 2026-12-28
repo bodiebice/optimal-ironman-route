@@ -14,7 +14,7 @@ public interface IronmanRouteConfig extends Config
 	@ConfigItem(
 		keyName = SHOW_COMPLETED,
 		name = "Show completed steps",
-		description = "Keep steps in the list after everything in them is done",
+		description = "Keep finished steps in the list",
 		position = 0
 	)
 	default boolean showCompleted()
@@ -32,8 +32,8 @@ public interface IronmanRouteConfig extends Config
 	@ConfigItem(
 		keyName = "continueDirections",
 		name = "Continue to the next stop",
-		description = "While following directions, ticking a task off starts directions to the guide's next stop."
-			+ "<br>A path set by you or another plugin is left alone.",
+		description = "When you finish a task while following directions, get directions to the next one."
+			+ "<br>Won't replace a path set by you or another plugin.",
 		position = 1
 	)
 	default boolean continueDirections()
@@ -43,8 +43,8 @@ public interface IronmanRouteConfig extends Config
 
 	@ConfigItem(
 		keyName = "showOverlay",
-		name = "Show box on the game screen",
-		description = "Show the current step and its next tasks over the game",
+		name = "Show overlay",
+		description = "Show the current step and next tasks on the game screen",
 		position = 2
 	)
 	default boolean showOverlay()
@@ -55,8 +55,8 @@ public interface IronmanRouteConfig extends Config
 	@Range(min = 1, max = 10)
 	@ConfigItem(
 		keyName = "overlayTasks",
-		name = "Tasks in the box",
-		description = "The most tasks to show in the box at once",
+		name = "Tasks in overlay",
+		description = "Maximum number of tasks to show in the overlay",
 		position = 3
 	)
 	default int overlayTasks()

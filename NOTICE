@@ -1,8 +1,8 @@
 Optimal Ironman Route is an unofficial plugin. It is not made or endorsed by Jagex, RuneLite,
 the Old School RuneScape Wiki, Quest Helper or Shortest Path.
 
-The code is licensed under the BSD 2-Clause License (see LICENSE). That license does not
-cover the guide text below, which keeps its own.
+The code is under the BSD 2-Clause License (see LICENSE). The guide text is not, and keeps the
+license below.
 
 Optimal quest guide/Ironman
 ---------------------------
@@ -12,18 +12,17 @@ License: Creative Commons Attribution-NonCommercial-ShareAlike 3.0
   https://creativecommons.org/licenses/by-nc-sa/3.0/
 Additional terms: https://meta.weirdgloop.org/w/Licensing
 
-src/main/resources/com/optimalironmanroute/guide.json is adapted from that page by
-tools/build_guide.py, which removes wiki markup and splits the guide into steps and tasks,
-tools/destinations.py, which adds map coordinates from the wiki pages the guide links to,
-and by tools/keep.py, which adds the items to keep for later steps, with their names and ids
-from the wiki's item pages.
-The file records the revision it was built from, and is shared under the same license.
+src/main/resources/com/optimalironmanroute/guide.json is adapted from that page and shared under
+the same license. Changes made by the scripts in tools/:
+  - wiki markup removed, and the guide split into steps and tasks
+  - map coordinates added from the wiki pages the guide links to
+  - items to keep added, with names and ids from the wiki's item pages
+The file records the wiki revision it was built from.
 
 Quest Helper
 ------------
 Copyright (c) 2020, Zoinkwiz. BSD 2-Clause License.
   https://github.com/Zoinkwiz/quest-helper
 
-The names in guide.json that tell Quest Helper which quest to open are its own, and the stages
-at which Tracker.java counts a Recipe for Disaster subquest as done match its quest data. None
-of its code or text is included.
+guide.json uses Quest Helper's names for quests, and Tracker.java uses the same stages to tell when
+a Recipe for Disaster subquest is done. None of its code or text is included.

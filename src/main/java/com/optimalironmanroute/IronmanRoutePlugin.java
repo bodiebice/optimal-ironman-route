@@ -49,7 +49,7 @@ import net.runelite.client.util.LinkBrowser;
 
 @PluginDescriptor(
 	name = "Optimal Ironman Route",
-	description = "Follow the OSRS Wiki's optimal ironman quest guide step by step, side tasks included. Unofficial.",
+	description = "The OSRS Wiki's optimal ironman quest guide in your sidebar, including the side tasks. Unofficial.",
 	tags = {"ironman", "quest", "guide", "route", "optimal", "checklist", "wiki"}
 )
 public class IronmanRoutePlugin extends Plugin
@@ -389,7 +389,7 @@ public class IronmanRoutePlugin extends Plugin
 		account = state;
 		updatePanel();
 
-		// The first read after logging in is news to us, but not to the player.
+		// Ignore the first read after logging in: those quests were already done.
 		GuideStep step = before.getCurrentStep();
 		if (!before.getAccount().equals(AccountState.EMPTY) && step != null
 			&& !before.isObjectiveDone(step) && progress.isObjectiveDone(step))
@@ -499,7 +499,7 @@ public class IronmanRoutePlugin extends Plugin
 		@Override
 		public void openHelper(String helper)
 		{
-			// Takes away what an earlier click may have said.
+			// Clear any message from an earlier click.
 			updatePanel();
 			if (!questHelper.open(helper))
 			{

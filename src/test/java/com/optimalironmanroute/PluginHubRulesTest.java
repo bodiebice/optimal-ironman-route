@@ -15,7 +15,7 @@ import org.junit.Test;
 
 /**
  * Fails the build when the plugin uses something the Plugin Hub rejects, or that would send it for extra
- * review. A text search can't prove compliance, but it catches the known problems before a reviewer does.
+ * review. It's only a text search, so it can't catch everything.
  *
  * @see <a href="https://github.com/runelite/runelite/wiki/Rejected-or-Rolled-Back-Features">the rules</a>
  */
@@ -32,7 +32,7 @@ public class PluginHubRulesTest
 		// Sends input to the game, or changes its menus or interfaces
 		"menuAction\\(", "createMenuEntry", "(?<!\\.add|\\badd)MenuEntry", "hopToWorld", "setCanSendPackets", "runScript", "KeyEvent",
 		"MouseManager", "KeyManager", "setHidden\\(", "ChatMessageManager",
-		// Other plugins' settings are theirs
+		// Changes other plugins or their settings
 		"\"questhelper\"\\s*,\\s*\"(?!start\")", "pluginManager\\.(set|start|stop)"));
 
 	@Test

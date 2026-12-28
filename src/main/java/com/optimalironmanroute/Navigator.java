@@ -48,7 +48,7 @@ class Navigator
 		if (destination == gone)
 		{
 			destination = null;
-			// Someone who picked another path, or removed ours, doesn't want ours back.
+			// If they didn't arrive, the player replaced or removed our path, so stop following.
 			following = arrived;
 		}
 	}
@@ -91,7 +91,7 @@ class Navigator
 		// Going into the Wilderness always takes a click.
 		if (next != null && !next.isInWilderness())
 		{
-			// Whatever else is being shown by now, such as a path from Quest Helper, stays.
+			// Don't replace another path, such as one from Quest Helper.
 			shortestPath.showIfFree(next);
 		}
 	}

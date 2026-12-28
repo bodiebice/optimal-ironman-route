@@ -14,7 +14,7 @@ import net.runelite.client.ui.overlay.OverlayPosition;
 import net.runelite.client.ui.overlay.components.LineComponent;
 
 /**
- * The box on the game screen. It only draws what it was last given, so it costs next to nothing each frame.
+ * The overlay on the game screen. It only draws what it was last given, to keep rendering cheap.
  */
 class RouteOverlay extends OverlayPanel
 {

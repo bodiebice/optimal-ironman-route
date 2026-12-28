@@ -136,7 +136,7 @@ public class RoutePanel extends PluginPanel
 		progressBar.setValue(complete);
 		completedBox.setSelected(showCompleted);
 		undoButton.setEnabled(actions.canUndo());
-		showMessage(actions.canTick() ? null : "You're not logged in. Progress is saved for each character, so ticking starts once you log in.");
+		showMessage(actions.canTick() ? null : "Log in to tick things off. Progress is saved per character.");
 
 		Destination directions = actions.getDirections();
 		directionsLine.setVisible(directions != null);

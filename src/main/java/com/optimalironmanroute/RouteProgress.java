@@ -62,7 +62,7 @@ public class RouteProgress
 	}
 
 	/**
-	 * Whether a step's destination is still of use: once its quest has started, Quest Helper knows better.
+	 * Whether a step's destination is still of use: once its quest has started, Quest Helper takes over.
 	 */
 	public boolean needsDirections(GuideStep step)
 	{

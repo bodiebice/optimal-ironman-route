@@ -371,7 +371,7 @@ class StepRow extends JPanel
 		objectiveBox.setSelected(progress.isObjectiveDone(step));
 		objectiveBox.setEnabled(canTick && !confirmed);
 		objectiveBox.setToolTipText(confirmed ? "Confirmed by the game"
-			: step.isTracked() ? "Ticks itself when the game says it's done" : null);
+			: step.isTracked() ? "Ticks automatically" : null);
 
 		taskBoxes.forEach((item, box) ->
 		{
@@ -379,7 +379,7 @@ class StepRow extends JPanel
 			box.setSelected(done);
 			taskTexts.get(item).setDone(done);
 			box.setEnabled(canTick && !progress.isConfirmed(item));
-			box.setToolTipText(item.getGoal() != null ? "Ticks itself from your quest log" : null);
+			box.setToolTipText(item.getGoal() != null ? "Ticks automatically from your quest log" : null);
 		});
 
 		pins.forEach(Pin::refresh);

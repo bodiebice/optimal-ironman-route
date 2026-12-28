@@ -1,109 +1,94 @@
 # Optimal Ironman Route
 
-A RuneLite plugin that walks you through the OSRS Wiki's
-[optimal quest guide for ironmen](https://oldschool.runescape.wiki/w/Optimal_quest_guide/Ironman),
-including the parts around the quests: what to buy while you're in town, which diary tasks to do on
-the way, and which items to keep for later.
+A RuneLite plugin that puts the OSRS Wiki's
+[optimal quest guide for ironmen](https://oldschool.runescape.wiki/w/Optimal_quest_guide/Ironman) in your
+sidebar. It covers the quests and everything the guide tells you to do between them: shopping, diary tasks,
+training, and items to save for later.
 
-Unofficial: not made or endorsed by Jagex, RuneLite, the OSRS Wiki, Quest Helper or Shortest Path.
+This is an unofficial plugin. It isn't made or endorsed by Jagex, RuneLite, the OSRS Wiki, Quest Helper or
+Shortest Path.
 
-## What it does
+## Features
 
-- Shows the whole route in the sidebar, with the step you're on open at the top.
-- Ticks quests, levels, diaries and unlocks by itself. Things the game can't confirm, such as
-  "buy 4 silver bars", are yours to tick.
-- Keeps a step open until its side tasks are done too, not only its quest.
-- Saves progress separately for each account.
-- Searches the whole route, including steps you've finished.
-- Opens quests in [Quest Helper](https://runelite.net/plugin-hub/show/quest-helper), and items, people
-  and places on the wiki.
-- Shows the way to the next quest or side task with
-  [Shortest Path](https://runelite.net/plugin-hub/show/shortest-path): click the pin next to it.
-- Lists the items to keep, under the quest that needs them next.
-- Shows the experience left for each level to train, and the quest it's for.
-- Shows the current step in a box on the game screen. You can turn it off in the plugin's settings.
+- The full route in the sidebar, opened at your current step
+- Quests, levels, diaries and some unlocks tick automatically. You tick the rest, like "buy 4 silver bars"
+- XP left for each training goal, and which quest it's for
+- A list of items to keep, and what they're for
+- Search across the whole route, including finished steps
+- Links to the wiki and [Quest Helper](https://runelite.net/plugin-hub/show/quest-helper)
+- Directions with [Shortest Path](https://runelite.net/plugin-hub/show/shortest-path)
+- An overlay with your current step, which you can turn off in the settings
+- Progress saved per character
 
-**Already partway through?** Right-click the step you're on and choose *I'm up to here*. It ticks the
-side tasks before that step. Quests, levels and diaries you haven't done stay open, so you can see what
-you skipped.
+### Starting on an existing account
+
+Right-click the step you're on and choose *I'm up to here*. This ticks the side tasks in every earlier step.
+Quests, levels and diaries you haven't finished stay unticked, so you can see what you skipped.
 
 ### Items to keep
 
-When you tick off a task that collects something for later, or finish a quest that rewards it, the item
-appears in the *Items to keep* tab, under the quest that needs it next. The number is how many that quest
-needs. Hover over the picture to see what else to keep some for. Once the quest is done, the item moves to the
-next one, and it leaves after the last. What is on the list goes by your ticks.
+Items show up in this tab when you tick off the task that collects them, or finish the quest that rewards
+them. They're grouped by the next quest that needs them, with the amount it needs. Hover over an item's icon to
+see its other uses.
 
-Under each item it says whether you have it: green when you have enough for that quest on you or in your bank, orange when
-you have some, red when you have none. The game only shows the bank while it's open, so it goes by the last
-time you opened it, also after a restart. Items stored elsewhere, such as group storage or your house, aren't
-found.
+Green means you have enough, orange means you have some, and red means you have none. This counts your
+inventory, worn items, and your bank as of the last time you opened it. Group storage, your house and other
+storage aren't counted.
 
-Items that depend on luck or on a choice aren't listed. Where the guide only says
-"future quests", the item stays under *Later quests*.
+Items that depend on luck or a choice you make aren't listed.
+
+### Directions
+
+Click the pin next to a quest or task to get a path to it, and click it again to stop. The path clears when you
+arrive or tick the task off. Pins in the Wilderness are labelled.
+
+Turn on *Continue to the next stop* in the settings to get a path to the next task each time you finish one.
+It won't replace a path from you or another plugin, and it won't send you into the Wilderness.
+
+Some things don't have a pin: training, full diaries, tasks you can do anywhere, and quests on islands you have
+to sail to. For directions during a quest, turn on *Use 'Shortest Path' plugin* in Quest Helper's settings.
 
 ### Quest Helper
 
-*Quest Helper* opens that plugin's panel, where you search for the quest. Jumping straight to the quest
-needs [Quest Helper #2756](https://github.com/Zoinkwiz/quest-helper/pull/2756); this plugin already sends
-the message it adds, so it will work once that is released.
+The *Quest Helper* button opens its panel, and you search for the quest from there. Opening the quest directly
+will work once [Quest Helper #2756](https://github.com/Zoinkwiz/quest-helper/pull/2756) is released.
 
-### Shortest Path
+## Development
 
-A pin appears next to a quest's location until you start the quest, and next to each task that happens in
-one place. Click it again to stop. The directions end when you arrive or tick the task off, and a path set
-by you or another plugin is left alone. A place in the Wilderness has "(Wilderness)" after its name.
-
-To be led along the route, turn on *Continue to the next stop* in the plugin's settings. While you're
-following directions, ticking a task off or finishing the quest then starts directions to the next thing in
-the guide. It waits when that has no place of its own, and never leads into the Wilderness without a click.
-
-There is no pin for training, whole diaries, tasks you can do anywhere, or quests that start on an island
-you have to sail to. For directions during a quest, turn on *Use 'Shortest Path' plugin* in Quest Helper's
-settings.
-
-## Running it
-
-[TESTING.md](TESTING.md) explains how to run and test the plugin on Windows and macOS. In short, with Java 11:
+You need Java 11.
 
 ```bash
-./gradlew run    # RuneLite with the plugin loaded
+./gradlew run    # start RuneLite with the plugin
 ./gradlew test
 ```
 
-## Updating the guide
+See [TESTING.md](TESTING.md) for setup and what to check in-game.
 
-The guide is bundled with the plugin, so a wiki edit can't break it. To pick up changes:
+### Updating the guide
+
+The guide is bundled in `guide.json`. To update it from the wiki:
 
 ```bash
 python3 tools/build_guide.py
 ./gradlew test
 ```
 
-The script lists tasks that were removed. Reworded tasks keep their ids, so players keep their ticks.
-It stops with an error when the page contains something it doesn't understand.
+The script prints any tasks that were removed, and stops if it finds something on the page it can't parse.
+Reworded tasks keep their ids, so nobody loses progress.
 
-Destinations come from the maps on the wiki pages a task links to. That is sometimes the wrong place, so
-after an update list them with `--places` and look over the new ones. Corrections go in
-[tools/destinations.py](tools/destinations.py).
+Two things need checking by hand afterwards:
 
-The items to keep are written by hand in [tools/keep.py](tools/keep.py), because the guide mentions them in
-sentences. After an update, `--keeps` lists them next to the guide's text, and then the lines that may
-mention one that's missing.
-
-## Plugin Hub rules
-
-[AGENTS.md](AGENTS.md) holds RuneLite's rules for hub plugins, and `PluginHubRulesTest` fails the build if
-the code uses something they forbid. The plugin makes no network requests, reads and writes no files,
-sends nothing to the game, and doesn't touch other plugins' settings. Links open in your browser,
-Quest Helper opens only when you click, and so do directions unless you turn on *Continue to the next stop*.
+- **Locations** come from the wiki pages each task links to, and are sometimes wrong. List them with `--places`
+  and put fixes in [tools/destinations.py](tools/destinations.py).
+- **Items to keep** are written by hand in [tools/keep.py](tools/keep.py). `--keeps` lists them next to the
+  guide text, followed by lines that might mention one that's missing.
 
 ## Credits and license
 
-- The guide is [Optimal quest guide/Ironman](https://oldschool.runescape.wiki/w/Optimal_quest_guide/Ironman)
-  by the contributors to the OSRS Wiki. Its text, in `guide.json`, stays under
-  [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
-- [Quest Helper](https://github.com/Zoinkwiz/quest-helper) by Zoinkwiz and
-  [Shortest Path](https://github.com/Skretzo/shortest-path) by Skretzo do the work behind their buttons.
+The guide text is from [Optimal quest guide/Ironman](https://oldschool.runescape.wiki/w/Optimal_quest_guide/Ironman)
+by the OSRS Wiki's contributors, under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
 
-The code is [BSD 2-Clause](LICENSE). [NOTICE](NOTICE) has the details.
+Thanks to Zoinkwiz for [Quest Helper](https://github.com/Zoinkwiz/quest-helper) and Skretzo for
+[Shortest Path](https://github.com/Skretzo/shortest-path).
+
+The code is [BSD 2-Clause](LICENSE). See [NOTICE](NOTICE) for details.

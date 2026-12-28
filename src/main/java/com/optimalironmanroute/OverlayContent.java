@@ -8,7 +8,7 @@ import javax.annotation.Nullable;
 import lombok.Value;
 
 /**
- * What the box on the game screen says: the current step, and the tasks to do next.
+ * What the overlay shows: the current step, and the tasks to do next.
  */
 @Value
 class OverlayContent

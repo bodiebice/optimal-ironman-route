@@ -60,8 +60,8 @@ class KeepView extends JPanel
 		list.setBackground(ColorScheme.DARK_GRAY_COLOR);
 		if (entries.isEmpty())
 		{
-			JLabel empty = new JLabel("<html>Nothing to keep yet. Tick off a task that collects something for later, "
-				+ "and it shows up here until you've used it.</html>");
+			JLabel empty = new JLabel("<html>Nothing to keep yet. Items show up here when you tick off a task "
+				+ "that collects something for later.</html>");
 			empty.setBorder(BorderFactory.createEmptyBorder(10, 8, 10, 8));
 			empty.setAlignmentX(LEFT_ALIGNMENT);
 			list.add(empty);
